@@ -1,0 +1,575 @@
+[19:09:28] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[19:09:28] [ERROR] ❌ Failed in chunking runnable
+Traceback (most recent call last):
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/utils/chunking.py", line 192, in _chunking_runnable_impl
+    raise ValueError(f"[chunking.py] ❌ Missing 'raw_json_path' or 'index_json_path' in inputs: {list(inputs.keys())}")
+ValueError: [chunking.py] ❌ Missing 'raw_json_path' or 'index_json_path' in inputs: ['raw_json_path', 'embed_json_path', 'source_name', 'doc_date', 'title', 'chunk_size', 'chunk_overlap', 'collection_name']
+[19:09:34] [ERROR] ❌ Fatal pipeline error.
+Traceback (most recent call last):
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/MASTER.py", line 103, in <module>
+    ingest_result = run_rag_pipeline(dataset_path, collection_name="json_dataset_chunks")
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/MASTER.py", line 57, in run_rag_pipeline
+    result = rag_pipeline.invoke(input_dict)
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/langchain_core/runnables/base.py", line 3245, in invoke
+    input_ = context.run(step.invoke, input_, config)
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/langchain_core/runnables/base.py", line 5024, in invoke
+    return self._call_with_config(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        self._invoke,
+        ^^^^^^^^^^^^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/langchain_core/runnables/base.py", line 2089, in _call_with_config
+    context.run(
+    ~~~~~~~~~~~^
+        call_func_with_variable_args,  # type: ignore[arg-type]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ),
+    ^
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/langchain_core/runnables/config.py", line 430, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/langchain_core/runnables/base.py", line 4881, in _invoke
+    output = call_func_with_variable_args(
+        self.func, input_, config, run_manager, **kwargs
+    )
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/langchain_core/runnables/config.py", line 430, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/utils/create_embeding.py", line 24, in embed_text_chain_fn
+    raise ValueError("[embed_text_chain_fn] ❌ No 'chunks' found in inputs")
+ValueError: [embed_text_chain_fn] ❌ No 'chunks' found in inputs
+[19:13:11] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[19:13:16] [ERROR] ❌ Fatal pipeline error.
+Traceback (most recent call last):
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/MASTER.py", line 94, in <module>
+    ingest_result = run_rag_pipeline(dataset_path, collection_name="json_dataset")
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/MASTER.py", line 48, in run_rag_pipeline
+    result = rag_pipeline.invoke(input_dict)
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/langchain_core/runnables/base.py", line 3243, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/langchain_core/runnables/base.py", line 5024, in invoke
+    return self._call_with_config(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        self._invoke,
+        ^^^^^^^^^^^^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/langchain_core/runnables/base.py", line 2089, in _call_with_config
+    context.run(
+    ~~~~~~~~~~~^
+        call_func_with_variable_args,  # type: ignore[arg-type]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ),
+    ^
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/langchain_core/runnables/config.py", line 430, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/langchain_core/runnables/base.py", line 4881, in _invoke
+    output = call_func_with_variable_args(
+        self.func, input_, config, run_manager, **kwargs
+    )
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/langchain_core/runnables/config.py", line 430, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/utils/create_embeding.py", line 24, in embed_text_chain_fn
+    raise ValueError("[embed_text_chain_fn] ❌ No 'chunks' found in inputs")
+ValueError: [embed_text_chain_fn] ❌ No 'chunks' found in inputs
+[19:22:45] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[19:22:46] [INFO] 📄 Loaded 20 chunks from ./temp_uploads/crop_dataset_embeddings.json
+[19:22:46] [INFO] 🔍 Auto-detected vector size: 384
+[19:22:46] [INFO] 🆕 Created collection 'json_dataset' with vector size 384
+[19:22:46] [ERROR] ❌ Error uploading batch 1: Unexpected Response: 400 (Bad Request)
+Raw response content:
+b'{"status":{"error":"Format error in JSON body: value wheat_climate is not a valid point ID, valid values are either an unsigned integer or a UUID"},"time":0.0}'
+[19:22:46] [INFO] ✅ Uploaded 1 batches to 'json_dataset'
+[19:23:05] [INFO] Running RAG query for: what is about rice diseases
+[19:23:06] [INFO] 🔎 Retrieved 0 results for query: 'what is about rice diseases'
+[19:26:54] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[19:26:55] [INFO] 📄 Loaded 20 chunks from ./temp_uploads/crop_dataset_embeddings.json
+[19:26:55] [INFO] 🔍 Auto-detected vector size: 384
+[19:26:55] [INFO] 🆕 Created collection 'crop_dataset' with vector size 384
+[19:26:55] [INFO] ✅ Uploaded 1 batches to 'crop_dataset'
+[19:27:29] [INFO] Running RAG query for: tell me about the Wheat in which temprature
+[19:27:30] [INFO] 🔎 Retrieved 5 results for query: 'tell me about the Wheat in which temprature'
+[19:27:30] [INFO] Match 1: ID=0, Score=0.7259, Meta={'crop': 'Wheat', 'domain': 'climate'}
+[19:27:30] [INFO] Match 2: ID=10, Score=0.5424, Meta={'crop': 'Maize', 'domain': 'climate'}
+[19:27:30] [INFO] Match 3: ID=4, Score=0.5137, Meta={'crop': 'Wheat', 'domain': 'market_use'}
+[19:27:30] [INFO] Match 4: ID=1, Score=0.4393, Meta={'crop': 'Wheat', 'domain': 'soil'}
+[19:27:30] [INFO] Match 5: ID=15, Score=0.4285, Meta={'crop': 'Tomato', 'domain': 'climate'}
+[19:27:31] [ERROR] ❌ Error in RAG query: [❌] Error getting LLM response: Error code: 400 - {'error': {'message': "'messages.1' : for 'role:user' the following must be satisfied[('messages.1.content' : one of the following must be satisfied[('messages.1.content' : value must be a string) OR ('messages.1.content' : value must be an array)])]", 'type': 'invalid_request_error'}}
+Traceback (most recent call last):
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/utils/llm.py", line 142, in get_groq_response
+    response = client.chat.completions.create(
+        messages=[
+    ...<4 lines>...
+        temperature=temperature
+    )
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/groq/resources/chat/completions.py", line 448, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/openai/v1/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<43 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/groq/_base_client.py", line 1242, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/groq/_base_client.py", line 1044, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': "'messages.1' : for 'role:user' the following must be satisfied[('messages.1.content' : one of the following must be satisfied[('messages.1.content' : value must be a string) OR ('messages.1.content' : value must be an array)])]", 'type': 'invalid_request_error'}}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/utils/qdrant.py", line 136, in rag_query
+    response = get_groq_response(prompt)
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/utils/llm.py", line 160, in get_groq_response
+    raise RuntimeError(f"[❌] Error getting LLM response: {e}")
+RuntimeError: [❌] Error getting LLM response: Error code: 400 - {'error': {'message': "'messages.1' : for 'role:user' the following must be satisfied[('messages.1.content' : one of the following must be satisfied[('messages.1.content' : value must be a string) OR ('messages.1.content' : value must be an array)])]", 'type': 'invalid_request_error'}}
+[19:45:29] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[19:45:29] [INFO] 📄 Loaded 20 chunks from ./temp_uploads/crop_dataset_embeddings.json
+[19:45:29] [INFO] 🔍 Auto-detected vector size: 384
+[19:45:29] [INFO] ✅ Collection 'crop_dataset' already exists with 20 points. Skipping upload.
+[19:46:03] [INFO] Running RAG query for: tell me about that Wheat grows best in wheather?
+[19:46:03] [INFO] 🔎 Retrieved 5 results for query: 'tell me about that Wheat grows best in wheather?'
+[19:46:03] [INFO] Match 1: ID=0, Score=0.6726, Meta={'crop': 'Wheat', 'domain': 'climate'}
+[19:46:03] [INFO] Match 2: ID=4, Score=0.6406, Meta={'crop': 'Wheat', 'domain': 'market_use'}
+[19:46:03] [INFO] Match 3: ID=1, Score=0.5365, Meta={'crop': 'Wheat', 'domain': 'soil'}
+[19:46:03] [INFO] Match 4: ID=6, Score=0.4980, Meta={'crop': 'Rice', 'domain': 'soil'}
+[19:46:03] [INFO] Match 5: ID=2, Score=0.4580, Meta={'crop': 'Wheat', 'domain': 'fertilizer'}
+[19:55:09] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[19:55:10] [INFO] 📄 Loaded 20 chunks from ./temp_uploads/crop_dataset_embeddings.json
+[19:55:10] [INFO] 🔍 Auto-detected vector size: 384
+[19:55:10] [INFO] ✅ Collection 'crop_dataset' already exists with 20 points. Skipping upload.
+[19:55:38] [INFO] Running RAG query for: wheat is in which state
+[19:55:39] [INFO] 🔎 Retrieved 5 results for query: 'wheat is in which state'
+[19:55:39] [INFO] Match 1: ID=4, Score=0.5670, Meta={'crop': 'Wheat', 'domain': 'market_use'}
+[19:55:39] [INFO] Match 2: ID=0, Score=0.5477, Meta={'crop': 'Wheat', 'domain': 'climate'}
+[19:55:39] [INFO] Match 3: ID=1, Score=0.4689, Meta={'crop': 'Wheat', 'domain': 'soil'}
+[19:55:39] [INFO] Match 4: ID=19, Score=0.3821, Meta={'crop': 'Tomato', 'domain': 'market_use'}
+[19:55:39] [INFO] Match 5: ID=2, Score=0.3603, Meta={'crop': 'Wheat', 'domain': 'fertilizer'}
+[19:56:50] [INFO] Running RAG query for: what is the wheat market
+[19:56:51] [INFO] 🔎 Retrieved 5 results for query: 'what is the wheat market'
+[19:56:51] [INFO] Match 1: ID=4, Score=0.5667, Meta={'crop': 'Wheat', 'domain': 'market_use'}
+[19:56:51] [INFO] Match 2: ID=0, Score=0.4399, Meta={'crop': 'Wheat', 'domain': 'climate'}
+[19:56:51] [INFO] Match 3: ID=1, Score=0.3386, Meta={'crop': 'Wheat', 'domain': 'soil'}
+[19:56:51] [INFO] Match 4: ID=2, Score=0.3382, Meta={'crop': 'Wheat', 'domain': 'fertilizer'}
+[19:56:51] [INFO] Match 5: ID=14, Score=0.3309, Meta={'crop': 'Maize', 'domain': 'market_use'}
+[19:59:35] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[19:59:36] [INFO] 📄 Loaded 20 chunks from ./temp_uploads/crop_dataset_embeddings.json
+[19:59:36] [INFO] 🔍 Auto-detected vector size: 384
+[19:59:36] [INFO] 🆕 Created collection 'crop_dataset' with vector size 384
+[19:59:36] [INFO] ✅ Uploaded 1 batches to 'crop_dataset'
+[19:59:45] [INFO] Running RAG query for: what is this dataset about
+[19:59:46] [INFO] 🔎 Retrieved 5 results for query: 'what is this dataset about'
+[19:59:46] [INFO] Match 1: ID=8, Score=0.1443, Meta={'crop': 'Rice', 'domain': 'disease', 'tag': 'rice_disease'}
+[19:59:46] [INFO] Match 2: ID=19, Score=0.1295, Meta={'crop': 'Tomato', 'domain': 'market_use', 'tag': 'tomato_market'}
+[19:59:46] [INFO] Match 3: ID=9, Score=0.1240, Meta={'crop': 'Rice', 'domain': 'market_use', 'tag': 'rice_market'}
+[19:59:46] [INFO] Match 4: ID=3, Score=0.1145, Meta={'crop': 'Wheat', 'domain': 'disease', 'tag': 'wheat_disease'}
+[19:59:46] [INFO] Match 5: ID=4, Score=0.1050, Meta={'crop': 'Wheat', 'domain': 'market_use', 'tag': 'wheat_market'}
+[20:00:51] [INFO] Running RAG query for: tell me in detail about that
+[20:00:51] [INFO] 🔎 Retrieved 5 results for query: 'tell me in detail about that'
+[20:00:51] [INFO] Match 1: ID=6, Score=0.0397, Meta={'crop': 'Rice', 'domain': 'soil', 'tag': 'rice_soil'}
+[20:00:51] [INFO] Match 2: ID=11, Score=0.0390, Meta={'crop': 'Maize', 'domain': 'soil', 'tag': 'maize_soil'}
+[20:00:51] [INFO] Match 3: ID=13, Score=0.0384, Meta={'crop': 'Maize', 'domain': 'disease', 'tag': 'maize_disease'}
+[20:00:51] [INFO] Match 4: ID=8, Score=0.0346, Meta={'crop': 'Rice', 'domain': 'disease', 'tag': 'rice_disease'}
+[20:00:51] [INFO] Match 5: ID=4, Score=0.0324, Meta={'crop': 'Wheat', 'domain': 'market_use', 'tag': 'wheat_market'}
+[20:01:27] [INFO] Running RAG query for: tell me about wheat is grown best in which condition specificly in case of temprature
+[20:01:28] [INFO] 🔎 Retrieved 5 results for query: 'tell me about wheat is grown best in which condition specificly in case of temprature'
+[20:01:28] [INFO] Match 1: ID=0, Score=0.7668, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate'}
+[20:01:28] [INFO] Match 2: ID=4, Score=0.5329, Meta={'crop': 'Wheat', 'domain': 'market_use', 'tag': 'wheat_market'}
+[20:01:28] [INFO] Match 3: ID=15, Score=0.5164, Meta={'crop': 'Tomato', 'domain': 'climate', 'tag': 'tomato_climate'}
+[20:01:28] [INFO] Match 4: ID=10, Score=0.5154, Meta={'crop': 'Maize', 'domain': 'climate', 'tag': 'maize_climate'}
+[20:01:28] [INFO] Match 5: ID=2, Score=0.5029, Meta={'crop': 'Wheat', 'domain': 'fertilizer', 'tag': 'wheat_fertilizer'}
+[20:07:55] [INFO] Running RAG query for: what is the ph required
+[20:07:56] [INFO] 🔎 Retrieved 5 results for query: 'what is the ph required'
+[20:07:56] [INFO] Match 1: ID=1, Score=0.3954, Meta={'crop': 'Wheat', 'domain': 'soil', 'tag': 'wheat_soil'}
+[20:07:56] [INFO] Match 2: ID=17, Score=0.3463, Meta={'crop': 'Tomato', 'domain': 'fertilizer', 'tag': 'tomato_fertilizer'}
+[20:07:56] [INFO] Match 3: ID=16, Score=0.3300, Meta={'crop': 'Tomato', 'domain': 'soil', 'tag': 'tomato_soil'}
+[20:07:56] [INFO] Match 4: ID=7, Score=0.3059, Meta={'crop': 'Rice', 'domain': 'fertilizer', 'tag': 'rice_fertilizer'}
+[20:07:56] [INFO] Match 5: ID=12, Score=0.2823, Meta={'crop': 'Maize', 'domain': 'fertilizer', 'tag': 'maize_fertilizer'}
+[20:23:03] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[20:23:04] [INFO] 📄 Loaded 91 chunks from ./temp_uploads/crop_dataset_embeddings.json
+[20:23:04] [INFO] 🔍 Auto-detected vector size: 384
+[20:23:04] [INFO] ⚡ Collection 'crop_dataset' exists with 20 points. Appending new points.
+[20:23:04] [INFO] ✅ Uploaded batch 1/2 (50 points)
+[20:23:05] [INFO] ✅ Uploaded batch 2/2 (41 points)
+[20:23:05] [INFO] 📊 Finished uploading 91 points to 'crop_dataset' in 2 batches.
+[20:23:15] [INFO] Running RAG query for: tell me about wheat
+[20:23:16] [INFO] 🔎 Retrieved 5 results for query: 'tell me about wheat'
+[20:23:16] [INFO] Match 1: ID=37, Score=0.6995, Meta={'crop': 'Wheat', 'domain': 'disease', 'tag': 'wheat_disease_part1'}
+[20:23:16] [INFO] Match 2: ID=4, Score=0.6835, Meta={'crop': 'Wheat', 'domain': 'market_use', 'tag': 'wheat_market'}
+[20:23:16] [INFO] Match 3: ID=42, Score=0.6812, Meta={'crop': 'Wheat', 'domain': 'market_use', 'tag': 'wheat_market_part1'}
+[20:23:16] [INFO] Match 4: ID=24, Score=0.6578, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part5'}
+[20:23:16] [INFO] Match 5: ID=45, Score=0.6079, Meta={'crop': 'Wheat', 'domain': 'market_use', 'tag': 'wheat_market_part4'}
+[20:26:12] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[20:26:12] [INFO] 📄 Loaded 91 chunks from ./temp_uploads/crop_dataset_embeddings.json
+[20:26:12] [INFO] 🔍 Auto-detected vector size: 384
+[20:26:13] [INFO] ⚡ Collection 'crop_dataset' exists with 111 points. Appending new points.
+[20:26:13] [INFO] ✅ Uploaded batch 1/2 (50 points)
+[20:26:13] [INFO] ✅ Uploaded batch 2/2 (41 points)
+[20:26:13] [INFO] 📊 Finished uploading 91 points to 'crop_dataset' in 2 batches.
+[20:28:01] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[20:28:01] [INFO] 📄 Loaded 91 chunks from ./temp_uploads/crop_dataset_embeddings.json
+[20:28:01] [INFO] 🔍 Auto-detected vector size: 384
+[20:28:01] [INFO] ⚡ Collection 'crop_dataset' exists with 202 points. Appending new points.
+[20:28:01] [INFO] ✅ Uploaded batch 1/2 (50 points)
+[20:28:01] [INFO] ✅ Uploaded batch 2/2 (41 points)
+[20:28:01] [INFO] 📊 Finished uploading 91 points to 'crop_dataset' in 2 batches.
+[20:29:12] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[20:29:13] [INFO] 📄 Loaded 38 chunks from ./temp_uploads/crop_dataset_embeddings.json
+[20:29:13] [INFO] 🔍 Auto-detected vector size: 384
+[20:29:13] [INFO] ⚡ Collection 'crop_dataset' exists with 293 points. Appending new points.
+[20:29:13] [INFO] ✅ Uploaded batch 1/1 (38 points)
+[20:29:13] [INFO] 📊 Finished uploading 38 points to 'crop_dataset' in 1 batches.
+[20:30:01] [INFO] Running RAG query for: tell me in detail about the wheat temprature and climate requirements
+[20:30:01] [INFO] 🔎 Retrieved 5 results for query: 'tell me in detail about the wheat temprature and climate requirements'
+[20:30:01] [INFO] Match 1: ID=0, Score=0.7293, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate'}
+[20:30:01] [INFO] Match 2: ID=293, Score=0.6851, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[20:30:01] [INFO] Match 3: ID=20, Score=0.6625, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[20:30:01] [INFO] Match 4: ID=202, Score=0.6625, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[20:30:01] [INFO] Match 5: ID=111, Score=0.6625, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[20:33:57] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[20:33:58] [INFO] 📄 Loaded 38 chunks from ./temp_uploads/crop_dataset_embeddings.json
+[20:33:58] [INFO] 🔍 Auto-detected vector size: 384
+[20:33:58] [INFO] ⚡ Collection 'crop_dataset' exists with 331 points. Appending new points.
+[20:33:58] [INFO] ✅ Uploaded batch 1/1 (38 points)
+[20:33:58] [INFO] 📊 Finished uploading 38 points to 'crop_dataset' in 1 batches.
+[20:34:32] [INFO] Running RAG query for: Recommended fertilizers for wheat
+[20:34:33] [INFO] 🔎 Retrieved 5 results for query: 'Recommended fertilizers for wheat'
+[20:34:33] [INFO] Match 1: ID=2, Score=0.8704, Meta={'crop': 'Wheat', 'domain': 'fertilizer', 'tag': 'wheat_fertilizer'}
+[20:34:33] [INFO] Match 2: ID=297, Score=0.7855, Meta={'crop': 'Wheat', 'domain': 'fertilizer', 'tag': 'wheat_fertilizer_part1'}
+[20:34:33] [INFO] Match 3: ID=335, Score=0.7855, Meta={'crop': 'Wheat', 'domain': 'fertilizer', 'tag': 'wheat_fertilizer_part1'}
+[20:34:33] [INFO] Match 4: ID=32, Score=0.7521, Meta={'crop': 'Wheat', 'domain': 'fertilizer', 'tag': 'wheat_fertilizer_part1'}
+[20:34:33] [INFO] Match 5: ID=214, Score=0.7521, Meta={'crop': 'Wheat', 'domain': 'fertilizer', 'tag': 'wheat_fertilizer_part1'}
+[20:35:52] [INFO] Running RAG query for: what is the fertility require for the wheat in the soil tell more
+[20:35:53] [INFO] 🔎 Retrieved 5 results for query: 'what is the fertility require for the wheat in the soil tell more'
+[20:35:53] [INFO] Match 1: ID=32, Score=0.7387, Meta={'crop': 'Wheat', 'domain': 'fertilizer', 'tag': 'wheat_fertilizer_part1'}
+[20:35:53] [INFO] Match 2: ID=123, Score=0.7387, Meta={'crop': 'Wheat', 'domain': 'fertilizer', 'tag': 'wheat_fertilizer_part1'}
+[20:35:53] [INFO] Match 3: ID=214, Score=0.7387, Meta={'crop': 'Wheat', 'domain': 'fertilizer', 'tag': 'wheat_fertilizer_part1'}
+[20:35:53] [INFO] Match 4: ID=335, Score=0.6507, Meta={'crop': 'Wheat', 'domain': 'fertilizer', 'tag': 'wheat_fertilizer_part1'}
+[20:35:53] [INFO] Match 5: ID=297, Score=0.6507, Meta={'crop': 'Wheat', 'domain': 'fertilizer', 'tag': 'wheat_fertilizer_part1'}
+[20:37:12] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[20:37:13] [INFO] 📄 Loaded 38 chunks from ./temp_uploads/crop_dataset_embeddings.json
+[20:37:13] [INFO] 🔍 Auto-detected vector size: 384
+[20:37:13] [INFO] 🆕 Created collection 'crop_dataset' with vector size 384
+[20:37:13] [INFO] ✅ Uploaded batch 1/1 (38 points)
+[20:37:13] [INFO] 📊 Finished uploading 38 points to 'crop_dataset' in 1 batches.
+[20:37:40] [INFO] Running RAG query for: tell me about weather conditions for wheat
+[20:37:41] [INFO] 🔎 Retrieved 5 results for query: 'tell me about weather conditions for wheat'
+[20:37:41] [INFO] Match 1: ID=1, Score=0.6547, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part2'}
+[20:37:41] [INFO] Match 2: ID=0, Score=0.6412, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[20:37:41] [INFO] Match 3: ID=20, Score=0.5799, Meta={'crop': 'Maize', 'domain': 'climate', 'tag': 'maize_climate_part1'}
+[20:37:41] [INFO] Match 4: ID=6, Score=0.4997, Meta={'crop': 'Wheat', 'domain': 'disease', 'tag': 'wheat_disease_part1'}
+[20:37:41] [INFO] Match 5: ID=11, Score=0.4984, Meta={'crop': 'Rice', 'domain': 'climate', 'tag': 'rice_climate_part2'}
+[20:38:15] [INFO] Running RAG query for: tell me about the soil for the same
+[20:38:16] [INFO] 🔎 Retrieved 5 results for query: 'tell me about the soil for the same'
+[20:38:16] [INFO] Match 1: ID=2, Score=0.5562, Meta={'crop': 'Wheat', 'domain': 'soil', 'tag': 'wheat_soil_part1'}
+[20:38:16] [INFO] Match 2: ID=22, Score=0.5475, Meta={'crop': 'Maize', 'domain': 'soil', 'tag': 'maize_soil'}
+[20:38:16] [INFO] Match 3: ID=3, Score=0.5230, Meta={'crop': 'Wheat', 'domain': 'soil', 'tag': 'wheat_soil_part2'}
+[20:38:16] [INFO] Match 4: ID=12, Score=0.4966, Meta={'crop': 'Rice', 'domain': 'soil', 'tag': 'rice_soil_part1'}
+[20:38:16] [INFO] Match 5: ID=5, Score=0.4693, Meta={'crop': 'Wheat', 'domain': 'fertilizer', 'tag': 'wheat_fertilizer_part2'}
+[14:22:36] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[14:22:37] [INFO] 📄 Loaded 38 chunks from ./temp_uploads/crop_dataset_embeddings.json
+[14:22:37] [INFO] 🔍 Auto-detected vector size: 384
+[14:22:37] [INFO] ⚡ Collection 'crop_dataset' exists with 38 points. Appending new points.
+[14:22:37] [INFO] ✅ Uploaded batch 1/1 (38 points)
+[14:22:37] [INFO] 📊 Finished uploading 38 points to 'crop_dataset' in 1 batches.
+[14:22:55] [INFO] Running RAG query for: ideal weather conditions for wheat growth
+[14:22:56] [INFO] 🔎 Retrieved 5 results for query: 'ideal weather conditions for wheat growth'
+[14:22:56] [INFO] Match 1: ID=38, Score=0.7627, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[14:22:56] [INFO] Match 2: ID=0, Score=0.7627, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[14:22:56] [INFO] Match 3: ID=1, Score=0.7085, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part2'}
+[14:22:56] [INFO] Match 4: ID=39, Score=0.7085, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part2'}
+[14:22:56] [INFO] Match 5: ID=58, Score=0.5806, Meta={'crop': 'Maize', 'domain': 'climate', 'tag': 'maize_climate_part1'}
+[14:22:57] [INFO] Running RAG query for: current weather conditions for wheat growth
+[14:22:57] [INFO] 🔎 Retrieved 5 results for query: 'current weather conditions for wheat growth'
+[14:22:57] [INFO] Match 1: ID=38, Score=0.7007, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[14:22:57] [INFO] Match 2: ID=0, Score=0.7007, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[14:22:57] [INFO] Match 3: ID=1, Score=0.6543, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part2'}
+[14:22:57] [INFO] Match 4: ID=39, Score=0.6543, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part2'}
+[14:22:57] [INFO] Match 5: ID=58, Score=0.5432, Meta={'crop': 'Maize', 'domain': 'climate', 'tag': 'maize_climate_part1'}
+[14:41:56] [INFO] Running RAG query for: suitable crops for 29°C temperature, few clouds, 63% humidity, and 2.57 m/s wind speed
+[14:41:57] [INFO] 🔎 Retrieved 5 results for query: 'suitable crops for 29°C temperature, few clouds, 63% humidity, and 2.57 m/s wind speed'
+[14:41:57] [INFO] Match 1: ID=48, Score=0.6042, Meta={'crop': 'Rice', 'domain': 'climate', 'tag': 'rice_climate_part1'}
+[14:41:57] [INFO] Match 2: ID=10, Score=0.6042, Meta={'crop': 'Rice', 'domain': 'climate', 'tag': 'rice_climate_part1'}
+[14:41:57] [INFO] Match 3: ID=20, Score=0.5544, Meta={'crop': 'Maize', 'domain': 'climate', 'tag': 'maize_climate_part1'}
+[14:41:57] [INFO] Match 4: ID=58, Score=0.5544, Meta={'crop': 'Maize', 'domain': 'climate', 'tag': 'maize_climate_part1'}
+[14:41:57] [INFO] Match 5: ID=49, Score=0.5497, Meta={'crop': 'Rice', 'domain': 'climate', 'tag': 'rice_climate_part2'}
+[13:25:33] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[13:25:35] [INFO] 📄 Loaded 38 chunks from ./temp_uploads/crop_dataset_embeddings.json
+[13:25:35] [INFO] 🔍 Auto-detected vector size: 384
+[13:25:35] [INFO] ⚡ Collection 'crop_dataset' exists with 76 points. Appending new points.
+[13:25:35] [INFO] ✅ Uploaded batch 1/1 (38 points)
+[13:25:35] [INFO] 📊 Finished uploading 38 points to 'crop_dataset' in 1 batches.
+[13:26:34] [INFO] Running RAG query for: in month of september what disease is wheat susceptable to
+[13:26:36] [INFO] 🔎 Retrieved 5 results for query: 'in month of september what disease is wheat susceptable to'
+[13:26:36] [INFO] Match 1: ID=6, Score=0.5678, Meta={'crop': 'Wheat', 'domain': 'disease', 'tag': 'wheat_disease_part1'}
+[13:26:36] [INFO] Match 2: ID=82, Score=0.5678, Meta={'crop': 'Wheat', 'domain': 'disease', 'tag': 'wheat_disease_part1'}
+[13:26:36] [INFO] Match 3: ID=44, Score=0.5678, Meta={'crop': 'Wheat', 'domain': 'disease', 'tag': 'wheat_disease_part1'}
+[13:26:36] [INFO] Match 4: ID=101, Score=0.4359, Meta={'crop': 'Maize', 'domain': 'disease', 'tag': 'maize_disease_part1'}
+[13:26:36] [INFO] Match 5: ID=25, Score=0.4359, Meta={'crop': 'Maize', 'domain': 'disease', 'tag': 'maize_disease_part1'}
+[13:28:35] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[13:28:35] [INFO] 📄 Loaded 38 chunks from ./temp_uploads/crop_dataset_embeddings.json
+[13:28:35] [INFO] 🔍 Auto-detected vector size: 384
+[13:28:35] [INFO] ⚡ Collection 'crop_dataset' exists with 114 points. Appending new points.
+[13:28:35] [INFO] ✅ Uploaded batch 1/1 (38 points)
+[13:28:35] [INFO] 📊 Finished uploading 38 points to 'crop_dataset' in 1 batches.
+[13:28:56] [INFO] Running RAG query for: protecting crops from heavy rain
+[13:28:57] [INFO] 🔎 Retrieved 5 results for query: 'protecting crops from heavy rain'
+[13:28:57] [INFO] Match 1: ID=58, Score=0.4688, Meta={'crop': 'Maize', 'domain': 'climate', 'tag': 'maize_climate_part1'}
+[13:28:57] [INFO] Match 2: ID=20, Score=0.4688, Meta={'crop': 'Maize', 'domain': 'climate', 'tag': 'maize_climate_part1'}
+[13:28:57] [INFO] Match 3: ID=134, Score=0.4688, Meta={'crop': 'Maize', 'domain': 'climate', 'tag': 'maize_climate_part1'}
+[13:28:57] [INFO] Match 4: ID=96, Score=0.4688, Meta={'crop': 'Maize', 'domain': 'climate', 'tag': 'maize_climate_part1'}
+[13:28:57] [INFO] Match 5: ID=1, Score=0.4525, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part2'}
+[13:28:58] [INFO] Running RAG query for: protecting crops from heavy rain
+[13:28:58] [INFO] 🔎 Retrieved 5 results for query: 'protecting crops from heavy rain'
+[13:28:58] [INFO] Match 1: ID=58, Score=0.4688, Meta={'crop': 'Maize', 'domain': 'climate', 'tag': 'maize_climate_part1'}
+[13:28:58] [INFO] Match 2: ID=20, Score=0.4688, Meta={'crop': 'Maize', 'domain': 'climate', 'tag': 'maize_climate_part1'}
+[13:28:58] [INFO] Match 3: ID=134, Score=0.4688, Meta={'crop': 'Maize', 'domain': 'climate', 'tag': 'maize_climate_part1'}
+[13:28:58] [INFO] Match 4: ID=96, Score=0.4688, Meta={'crop': 'Maize', 'domain': 'climate', 'tag': 'maize_climate_part1'}
+[13:28:58] [INFO] Match 5: ID=1, Score=0.4525, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part2'}
+[13:29:00] [INFO] Running RAG query for: protecting crops from heavy rain
+[13:29:00] [INFO] 🔎 Retrieved 5 results for query: 'protecting crops from heavy rain'
+[13:29:00] [INFO] Match 1: ID=58, Score=0.4688, Meta={'crop': 'Maize', 'domain': 'climate', 'tag': 'maize_climate_part1'}
+[13:29:00] [INFO] Match 2: ID=20, Score=0.4688, Meta={'crop': 'Maize', 'domain': 'climate', 'tag': 'maize_climate_part1'}
+[13:29:00] [INFO] Match 3: ID=134, Score=0.4688, Meta={'crop': 'Maize', 'domain': 'climate', 'tag': 'maize_climate_part1'}
+[13:29:00] [INFO] Match 4: ID=96, Score=0.4688, Meta={'crop': 'Maize', 'domain': 'climate', 'tag': 'maize_climate_part1'}
+[13:29:00] [INFO] Match 5: ID=1, Score=0.4525, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part2'}
+[13:39:56] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[13:39:57] [INFO] 📄 Loaded 38 chunks from ./temp_uploads/crop_dataset_embeddings.json
+[13:39:57] [INFO] 🔍 Auto-detected vector size: 384
+[13:39:57] [INFO] ⚡ Collection 'crop_dataset' exists with 152 points. Appending new points.
+[13:39:57] [INFO] ✅ Uploaded batch 1/1 (38 points)
+[13:39:57] [INFO] 📊 Finished uploading 38 points to 'crop_dataset' in 1 batches.
+[13:40:18] [INFO] Running RAG query for: wheat growth conditions for 31°C temperature, clear sky, 52% humidity, and 2.42 m/s wind speed
+[13:40:18] [INFO] 🔎 Retrieved 5 results for query: 'wheat growth conditions for 31°C temperature, clear sky, 52% humidity, and 2.42 m/s wind speed'
+[13:40:18] [INFO] Match 1: ID=76, Score=0.7023, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[13:40:18] [INFO] Match 2: ID=38, Score=0.7023, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[13:40:18] [INFO] Match 3: ID=152, Score=0.7023, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[13:40:18] [INFO] Match 4: ID=0, Score=0.7023, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[13:40:18] [INFO] Match 5: ID=114, Score=0.7023, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[13:40:22] [INFO] Running RAG query for: wheat growth conditions for 31°C temperature, clear sky, 52% humidity, and 2.42 m/s wind speed, considering the entire life cycle of wheat
+[13:40:22] [INFO] 🔎 Retrieved 5 results for query: 'wheat growth conditions for 31°C temperature, clear sky, 52% humidity, and 2.42 m/s wind speed, considering the entire life cycle of wheat'
+[13:40:22] [INFO] Match 1: ID=76, Score=0.7281, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[13:40:22] [INFO] Match 2: ID=38, Score=0.7281, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[13:40:22] [INFO] Match 3: ID=152, Score=0.7281, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[13:40:22] [INFO] Match 4: ID=0, Score=0.7281, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[13:40:22] [INFO] Match 5: ID=114, Score=0.7281, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[09:49:57] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[09:49:57] [INFO] 📄 Loaded 38 chunks from ./temp_uploads/crop_dataset_embeddings.json
+[09:49:57] [INFO] 🔍 Auto-detected vector size: 384
+[09:49:58] [ERROR] ❌ Upload failed: [Errno 61] Connection refused
+Traceback (most recent call last):
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 101, in handle_request
+    raise exc
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/httpcore/_backends/sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 61] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/qdrant_client/http/api_client.py", line 106, in send_inner
+    response = self._client.send(request)
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 61] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/utils/qdrant.py", line 217, in _upload_qdrant_runnable_impl
+    client = upload_embed_to_qdrant(
+        json_path=inputs["embed_json_path"],
+    ...<3 lines>...
+        vector_size=inputs.get("vector_size"),  # auto-detect if None
+    )
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/utils/qdrant.py", line 61, in upload_embed_to_qdrant
+    if not client.collection_exists(collection_name):
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/qdrant_client/qdrant_client.py", line 2097, in collection_exists
+    return self._client.collection_exists(collection_name=collection_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/qdrant_client/qdrant_remote.py", line 2623, in collection_exists
+    result: Optional[models.CollectionExistence] = self.http.collections_api.collection_exists(
+                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        collection_name=collection_name
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).result
+    ^
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/qdrant_client/http/api/collections_api.py", line 1157, in collection_exists
+    return self._build_for_collection_exists(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        collection_name=collection_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/qdrant_client/http/api/collections_api.py", line 87, in _build_for_collection_exists
+    return self.api_client.request(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        type_=m.InlineResponse2007,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        path_params=path_params,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/qdrant_client/http/api_client.py", line 79, in request
+    return self.send(request, type_)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/qdrant_client/http/api_client.py", line 96, in send
+    response = self.middleware(request, self.send_inner)
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/qdrant_client/http/api_client.py", line 205, in __call__
+    return call_next(request)
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/agri/lib/python3.13/site-packages/qdrant_client/http/api_client.py", line 108, in send_inner
+    raise ResponseHandlingException(e)
+qdrant_client.http.exceptions.ResponseHandlingException: [Errno 61] Connection refused
+[09:49:58] [ERROR] ❌ Fatal pipeline error.
+Traceback (most recent call last):
+  File "/Users/ssris/Desktop/RIMSAB/Agribot/MASTER.py", line 173, in <module>
+    raise Exception("❌ Qdrant client not initialized.")
+Exception: ❌ Qdrant client not initialized.
+[09:50:48] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[09:50:49] [INFO] 📄 Loaded 38 chunks from ./temp_uploads/crop_dataset_embeddings.json
+[09:50:49] [INFO] 🔍 Auto-detected vector size: 384
+[09:50:49] [INFO] ⚡ Collection 'crop_dataset' exists with 190 points. Appending new points.
+[09:50:49] [INFO] ✅ Uploaded batch 1/1 (38 points)
+[09:50:49] [INFO] 📊 Finished uploading 38 points to 'crop_dataset' in 1 batches.
+[09:51:06] [INFO] Running RAG query for: tell me about wheat
+[09:51:07] [INFO] 🔎 Retrieved 5 results for query: 'tell me about wheat'
+[09:51:07] [INFO] Match 1: ID=122, Score=0.6366, Meta={'crop': 'Wheat', 'domain': 'market_use', 'tag': 'wheat_market_part1'}
+[09:51:07] [INFO] Match 2: ID=84, Score=0.6366, Meta={'crop': 'Wheat', 'domain': 'market_use', 'tag': 'wheat_market_part1'}
+[09:51:07] [INFO] Match 3: ID=198, Score=0.6366, Meta={'crop': 'Wheat', 'domain': 'market_use', 'tag': 'wheat_market_part1'}
+[09:51:07] [INFO] Match 4: ID=160, Score=0.6366, Meta={'crop': 'Wheat', 'domain': 'market_use', 'tag': 'wheat_market_part1'}
+[09:51:07] [INFO] Match 5: ID=46, Score=0.6366, Meta={'crop': 'Wheat', 'domain': 'market_use', 'tag': 'wheat_market_part1'}
+[09:51:21] [INFO] Running RAG query for: tell me best time to harvest it
+[09:51:22] [INFO] 🔎 Retrieved 5 results for query: 'tell me best time to harvest it'
+[09:51:22] [INFO] Match 1: ID=117, Score=0.3201, Meta={'crop': 'Wheat', 'domain': 'soil', 'tag': 'wheat_soil_part2'}
+[09:51:22] [INFO] Match 2: ID=79, Score=0.3201, Meta={'crop': 'Wheat', 'domain': 'soil', 'tag': 'wheat_soil_part2'}
+[09:51:22] [INFO] Match 3: ID=193, Score=0.3201, Meta={'crop': 'Wheat', 'domain': 'soil', 'tag': 'wheat_soil_part2'}
+[09:51:22] [INFO] Match 4: ID=155, Score=0.3201, Meta={'crop': 'Wheat', 'domain': 'soil', 'tag': 'wheat_soil_part2'}
+[09:51:22] [INFO] Match 5: ID=41, Score=0.3201, Meta={'crop': 'Wheat', 'domain': 'soil', 'tag': 'wheat_soil_part2'}
+[09:53:59] [INFO] Running RAG query for: whats most sutiable temperate for rice
+[09:54:00] [INFO] 🔎 Retrieved 5 results for query: 'whats most sutiable temperate for rice'
+[09:54:00] [INFO] Match 1: ID=48, Score=0.6863, Meta={'crop': 'Rice', 'domain': 'climate', 'tag': 'rice_climate_part1'}
+[09:54:00] [INFO] Match 2: ID=10, Score=0.6863, Meta={'crop': 'Rice', 'domain': 'climate', 'tag': 'rice_climate_part1'}
+[09:54:00] [INFO] Match 3: ID=200, Score=0.6863, Meta={'crop': 'Rice', 'domain': 'climate', 'tag': 'rice_climate_part1'}
+[09:54:00] [INFO] Match 4: ID=162, Score=0.6863, Meta={'crop': 'Rice', 'domain': 'climate', 'tag': 'rice_climate_part1'}
+[09:54:00] [INFO] Match 5: ID=86, Score=0.6863, Meta={'crop': 'Rice', 'domain': 'climate', 'tag': 'rice_climate_part1'}
+[09:55:00] [INFO] 🔧 Running dataset ingestion → embedding → Qdrant upload...
+[09:55:01] [INFO] 📄 Loaded 38 chunks from ./temp_uploads/crop_dataset_embeddings.json
+[09:55:01] [INFO] 🔍 Auto-detected vector size: 384
+[09:55:01] [INFO] ⚡ Collection 'crop_dataset' exists with 228 points. Appending new points.
+[09:55:01] [INFO] ✅ Uploaded batch 1/1 (38 points)
+[09:55:01] [INFO] 📊 Finished uploading 38 points to 'crop_dataset' in 1 batches.
+[09:55:19] [INFO] Running RAG query for: best crop for 25°C temperature, haze, and 53% humidity
+[09:55:20] [INFO] 🔎 Retrieved 5 results for query: 'best crop for 25°C temperature, haze, and 53% humidity'
+[09:55:20] [INFO] Match 1: ID=124, Score=0.5171, Meta={'crop': 'Rice', 'domain': 'climate', 'tag': 'rice_climate_part1'}
+[09:55:20] [INFO] Match 2: ID=200, Score=0.5171, Meta={'crop': 'Rice', 'domain': 'climate', 'tag': 'rice_climate_part1'}
+[09:55:20] [INFO] Match 3: ID=86, Score=0.5171, Meta={'crop': 'Rice', 'domain': 'climate', 'tag': 'rice_climate_part1'}
+[09:55:20] [INFO] Match 4: ID=162, Score=0.5171, Meta={'crop': 'Rice', 'domain': 'climate', 'tag': 'rice_climate_part1'}
+[09:55:20] [INFO] Match 5: ID=238, Score=0.5171, Meta={'crop': 'Rice', 'domain': 'climate', 'tag': 'rice_climate_part1'}
+[10:48:50] [INFO] Running RAG query for: climate requirements for wheat
+[10:48:51] [INFO] 🔎 Retrieved 5 results for query: 'climate requirements for wheat'
+[10:48:51] [INFO] Match 1: ID=152, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:51] [INFO] Match 2: ID=190, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:51] [INFO] Match 3: ID=76, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:51] [INFO] Match 4: ID=38, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:51] [INFO] Match 5: ID=228, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:53] [INFO] Running RAG query for: climate requirements for wheat
+[10:48:53] [INFO] 🔎 Retrieved 5 results for query: 'climate requirements for wheat'
+[10:48:53] [INFO] Match 1: ID=152, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:53] [INFO] Match 2: ID=190, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:53] [INFO] Match 3: ID=76, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:53] [INFO] Match 4: ID=38, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:53] [INFO] Match 5: ID=228, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:54] [INFO] Running RAG query for: climate requirements for wheat
+[10:48:54] [INFO] 🔎 Retrieved 5 results for query: 'climate requirements for wheat'
+[10:48:54] [INFO] Match 1: ID=152, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:54] [INFO] Match 2: ID=190, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:54] [INFO] Match 3: ID=76, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:54] [INFO] Match 4: ID=38, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:54] [INFO] Match 5: ID=228, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:55] [INFO] Running RAG query for: climate requirements for wheat
+[10:48:55] [INFO] 🔎 Retrieved 5 results for query: 'climate requirements for wheat'
+[10:48:55] [INFO] Match 1: ID=152, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:55] [INFO] Match 2: ID=190, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:55] [INFO] Match 3: ID=76, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:55] [INFO] Match 4: ID=38, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:48:55] [INFO] Match 5: ID=228, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:49:17] [INFO] Running RAG query for: climate requirements for wheat
+[10:49:17] [INFO] 🔎 Retrieved 5 results for query: 'climate requirements for wheat'
+[10:49:17] [INFO] Match 1: ID=152, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:49:17] [INFO] Match 2: ID=190, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:49:17] [INFO] Match 3: ID=76, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:49:17] [INFO] Match 4: ID=38, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:49:17] [INFO] Match 5: ID=228, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:49:41] [INFO] Running RAG query for: climate requirements for wheat
+[10:49:41] [INFO] 🔎 Retrieved 5 results for query: 'climate requirements for wheat'
+[10:49:41] [INFO] Match 1: ID=152, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:49:41] [INFO] Match 2: ID=190, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:49:41] [INFO] Match 3: ID=76, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:49:41] [INFO] Match 4: ID=38, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:49:41] [INFO] Match 5: ID=228, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:50:08] [INFO] Running RAG query for: climate requirements for wheat
+[10:50:08] [INFO] 🔎 Retrieved 5 results for query: 'climate requirements for wheat'
+[10:50:08] [INFO] Match 1: ID=152, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:50:08] [INFO] Match 2: ID=190, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:50:08] [INFO] Match 3: ID=76, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:50:08] [INFO] Match 4: ID=38, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
+[10:50:08] [INFO] Match 5: ID=228, Score=0.7200, Meta={'crop': 'Wheat', 'domain': 'climate', 'tag': 'wheat_climate_part1'}
